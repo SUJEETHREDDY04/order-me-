@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
+import type { User } from "@shared/schema";
 import { useCart } from "@/contexts/cart-context";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -12,7 +13,7 @@ import {
 } from "@/components/ui/sheet";
 
 export default function NavigationHeader() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated } = useAuth() as { user: User | undefined, isAuthenticated: boolean };
   const { openCart, getCartItemCount } = useCart();
   const [location] = useLocation();
   const cartItemCount = getCartItemCount();

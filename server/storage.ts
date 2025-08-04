@@ -88,15 +88,16 @@ export class DatabaseStorage implements IStorage {
 
   // Restaurant operations
   async getRestaurants(search?: string, category?: string): Promise<Restaurant[]> {
-    let query = db.select().from(restaurants).where(eq(restaurants.isActive, true));
+    let baseQuery = db.select().from(restaurants);
+    let conditions = [eq(restaurants.isActive, true)];
 
     if (search) {
-      query = query.where(
+      conditions.push(
         sql`${restaurants.name} ILIKE ${`%${search}%`} OR ${restaurants.cuisine} ILIKE ${`%${search}%`}`
       );
     }
 
-    return await query.orderBy(desc(restaurants.rating));
+    return await baseQuery.where(and(...conditions)).orderBy(desc(restaurants.rating));
   }
 
   async getRestaurant(id: string): Promise<Restaurant | undefined> {
@@ -145,19 +146,20 @@ export class DatabaseStorage implements IStorage {
 
   // Menu operations
   async getMenuItems(restaurantId: string, categoryId?: string): Promise<MenuItem[]> {
-    let query = db
-      .select()
-      .from(menuItems)
-      .where(and(
-        eq(menuItems.restaurantId, restaurantId),
-        eq(menuItems.isAvailable, true)
-      ));
+    let conditions = [
+      eq(menuItems.restaurantId, restaurantId),
+      eq(menuItems.isAvailable, true)
+    ];
 
     if (categoryId) {
-      query = query.where(eq(menuItems.categoryId, categoryId));
+      conditions.push(eq(menuItems.categoryId, categoryId));
     }
 
-    return await query.orderBy(menuItems.sortOrder);
+    return await db
+      .select()
+      .from(menuItems)
+      .where(and(...conditions))
+      .orderBy(menuItems.sortOrder);
   }
 
   async getMenuItem(id: string): Promise<MenuItem | undefined> {

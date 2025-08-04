@@ -377,7 +377,7 @@ export default function Orders() {
                               Order #{order.id.slice(-8)}
                             </h4>
                             <p className="text-medium" data-testid={`text-order-restaurant-${order.id}`}>
-                              {order.restaurant.name} • {formatDate(order.createdAt)}
+                              {order.restaurant.name} • {formatDate(order.createdAt || "")}
                             </p>
                           </div>
                           <div className="text-right">
