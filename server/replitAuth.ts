@@ -84,43 +84,51 @@ export async function setupAuth(app: Express) {
     verified(null, user);
   };
 
-  // Register strategy for both .replit.dev and .repl.co domains
+  // Register strategy for all possible domain variants
   const domains = process.env.REPLIT_DOMAINS!.split(",");
+  const allDomains = new Set();
+  
   for (const domain of domains) {
-    // Register for the configured domain
-    const strategy1 = new Strategy(
+    allDomains.add(domain);
+    // Add domain variants
+    if (domain.includes('.replit.dev')) {
+      allDomains.add(domain.replace('.replit.dev', '.repl.co'));
+    }
+    if (domain.includes('.repl.co')) {
+      allDomains.add(domain.replace('.repl.co', '.replit.dev'));
+    }
+  }
+  
+  // Also add localhost for development
+  allDomains.add('localhost');
+  
+  for (const domain of allDomains) {
+    const strategy = new Strategy(
       {
         name: `replitauth:${domain}`,
         config,
         scope: "openid email profile offline_access",
-        callbackURL: `https://${domain}/api/callback`,
+        callbackURL: `https://${domains[0]}/api/callback`, // Use first configured domain for callback
       },
       verify,
     );
-    passport.use(strategy1);
-
-    // Also register for .repl.co variant if domain is .replit.dev
-    if (domain.includes('.replit.dev')) {
-      const replCoVariant = domain.replace('.replit.dev', '.repl.co');
-      const strategy2 = new Strategy(
-        {
-          name: `replitauth:${replCoVariant}`,
-          config,
-          scope: "openid email profile offline_access",
-          callbackURL: `https://${domain}/api/callback`, // Still use original domain for callback
-        },
-        verify,
-      );
-      passport.use(strategy2);
-    }
+    passport.use(strategy);
   }
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // Try to match the request hostname with registered strategies
-    const hostname = req.hostname;
+    // Use the first configured domain as fallback
+    const configuredDomain = process.env.REPLIT_DOMAINS!.split(",")[0];
+    let hostname = req.hostname;
+    
+    // Check if strategy exists for this hostname, otherwise use configured domain
+    const strategies = passport._strategies;
+    if (!strategies[`replitauth:${hostname}`]) {
+      hostname = configuredDomain;
+    }
+    
     const strategyName = `replitauth:${hostname}`;
     
     passport.authenticate(strategyName, {
@@ -130,8 +138,16 @@ export async function setupAuth(app: Express) {
   });
 
   app.get("/api/callback", (req, res, next) => {
-    // Try to match the request hostname with registered strategies
-    const hostname = req.hostname;
+    // Use the first configured domain as fallback
+    const configuredDomain = process.env.REPLIT_DOMAINS!.split(",")[0];
+    let hostname = req.hostname;
+    
+    // Check if strategy exists for this hostname, otherwise use configured domain
+    const strategies = passport._strategies;
+    if (!strategies[`replitauth:${hostname}`]) {
+      hostname = configuredDomain;
+    }
+    
     const strategyName = `replitauth:${hostname}`;
     
     passport.authenticate(strategyName, {
