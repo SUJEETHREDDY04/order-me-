@@ -44,7 +44,7 @@ export default function Home() {
     isLoading, 
     error 
   } = useQuery<Restaurant[]>({
-    queryKey: ["/api/restaurants", searchQuery, selectedCategory, selectedLocation],
+    queryKey: ["/api/restaurants", { search: searchQuery, category: selectedCategory, location: selectedLocation }],
     enabled: isAuthenticated,
   });
 
