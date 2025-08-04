@@ -86,21 +86,21 @@ export async function setupAuth(app: Express) {
 
   // Register strategy for all possible domain variants
   const domains = process.env.REPLIT_DOMAINS!.split(",");
-  const allDomains = new Set();
+  const allDomains: string[] = [];
   
   for (const domain of domains) {
-    allDomains.add(domain);
+    allDomains.push(domain);
     // Add domain variants
     if (domain.includes('.replit.dev')) {
-      allDomains.add(domain.replace('.replit.dev', '.repl.co'));
+      allDomains.push(domain.replace('.replit.dev', '.repl.co'));
     }
     if (domain.includes('.repl.co')) {
-      allDomains.add(domain.replace('.repl.co', '.replit.dev'));
+      allDomains.push(domain.replace('.repl.co', '.replit.dev'));
     }
   }
   
   // Also add localhost for development
-  allDomains.add('localhost');
+  allDomains.push('localhost');
   
   for (const domain of allDomains) {
     const strategy = new Strategy(
@@ -124,7 +124,7 @@ export async function setupAuth(app: Express) {
     let hostname = req.hostname;
     
     // Check if strategy exists for this hostname, otherwise use configured domain
-    const strategies = passport._strategies;
+    const strategies = (passport as any)._strategies;
     if (!strategies[`replitauth:${hostname}`]) {
       hostname = configuredDomain;
     }
@@ -143,7 +143,7 @@ export async function setupAuth(app: Express) {
     let hostname = req.hostname;
     
     // Check if strategy exists for this hostname, otherwise use configured domain
-    const strategies = passport._strategies;
+    const strategies = (passport as any)._strategies;
     if (!strategies[`replitauth:${hostname}`]) {
       hostname = configuredDomain;
     }
