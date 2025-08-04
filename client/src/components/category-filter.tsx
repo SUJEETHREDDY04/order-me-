@@ -15,12 +15,12 @@ interface CategoryFilterProps {
 }
 
 const defaultCategories = [
-  { id: "healthy", name: "Healthy", icon: "leaf", color: "from-green-400 to-green-600" },
-  { id: "pizza", name: "Pizza", icon: "pizza", color: "from-red-400 to-red-600" },
-  { id: "burgers", name: "Burgers", icon: "hamburger", color: "from-yellow-400 to-orange-500" },
-  { id: "desserts", name: "Desserts", icon: "ice-cream", color: "from-purple-400 to-pink-500" },
-  { id: "coffee", name: "Coffee", icon: "coffee", color: "from-amber-400 to-orange-600" },
-  { id: "seafood", name: "Seafood", icon: "fish", color: "from-blue-400 to-indigo-600" },
+  { id: "South Indian", name: "South Indian", icon: "leaf", color: "from-green-400 to-green-600" },
+  { id: "Biryani", name: "Biryani", icon: "pizza", color: "from-red-400 to-red-600" },
+  { id: "Chinese", name: "Chinese", icon: "hamburger", color: "from-yellow-400 to-orange-500" },
+  { id: "North Indian", name: "North Indian", icon: "ice-cream", color: "from-purple-400 to-pink-500" },
+  { id: "Continental", name: "Continental", icon: "coffee", color: "from-amber-400 to-orange-600" },
+  { id: "Seafood", name: "Seafood", icon: "fish", color: "from-blue-400 to-indigo-600" },
 ];
 
 const getIcon = (iconName: string) => {

@@ -97,6 +97,12 @@ export class DatabaseStorage implements IStorage {
       );
     }
 
+    if (category) {
+      conditions.push(
+        sql`${restaurants.cuisine} ILIKE ${`%${category}%`}`
+      );
+    }
+
     return await baseQuery.where(and(...conditions)).orderBy(desc(restaurants.rating));
   }
 
