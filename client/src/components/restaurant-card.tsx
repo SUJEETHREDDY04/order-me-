@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, DollarSign, Star } from "lucide-react";
+import { Clock, IndianRupee, Star } from "lucide-react";
 import type { Restaurant } from "@shared/schema";
 
 interface RestaurantCardProps {
@@ -44,9 +44,9 @@ export default function RestaurantCard({ restaurant, onClick }: RestaurantCardPr
             </span>
           </span>
           <span className="flex items-center text-medium">
-            <DollarSign className="w-4 h-4 mr-1" />
+            <IndianRupee className="w-4 h-4 mr-1" />
             <span data-testid={`text-delivery-fee-${restaurant.id}`}>
-              ${parseFloat(restaurant.deliveryFee).toFixed(2)} delivery
+              ₹{parseFloat(restaurant.deliveryFee).toFixed(0)} delivery
             </span>
           </span>
         </div>

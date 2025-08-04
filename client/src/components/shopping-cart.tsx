@@ -130,20 +130,20 @@ export default function ShoppingCart() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-medium">
                     <span>Subtotal</span>
-                    <span data-testid="text-subtotal">${subtotal.toFixed(2)}</span>
+                    <span data-testid="text-subtotal">₹{subtotal.toFixed(0)}</span>
                   </div>
                   <div className="flex justify-between text-medium">
                     <span>Delivery Fee</span>
-                    <span data-testid="text-delivery-fee">${deliveryFee.toFixed(2)}</span>
+                    <span data-testid="text-delivery-fee">₹{deliveryFee.toFixed(0)}</span>
                   </div>
                   <div className="flex justify-between text-medium">
                     <span>Tax</span>
-                    <span data-testid="text-tax">${tax.toFixed(2)}</span>
+                    <span data-testid="text-tax">₹{tax.toFixed(0)}</span>
                   </div>
                   <Separator />
                   <div className="flex justify-between font-bold text-lg text-dark">
                     <span>Total</span>
-                    <span data-testid="text-total">${total.toFixed(2)}</span>
+                    <span data-testid="text-total">₹{total.toFixed(0)}</span>
                   </div>
                 </div>
               </div>

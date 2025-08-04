@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Star, Clock, DollarSign } from "lucide-react";
+import { ArrowLeft, Star, Clock, IndianRupee } from "lucide-react";
 import type { RestaurantWithMenu, MenuItem } from "@shared/schema";
 
 export default function Restaurant() {
@@ -182,8 +182,8 @@ export default function Restaurant() {
                 <span data-testid="text-delivery-time">{restaurant.deliveryTime}</span>
               </span>
               <span className="flex items-center">
-                <DollarSign className="w-4 h-4 mr-2" />
-                <span data-testid="text-delivery-fee">${parseFloat(restaurant.deliveryFee).toFixed(2)} delivery</span>
+                <IndianRupee className="w-4 h-4 mr-2" />
+                <span data-testid="text-delivery-fee">₹{parseFloat(restaurant.deliveryFee).toFixed(0)} delivery</span>
               </span>
               <span className="flex items-center">
                 <Star className="w-4 h-4 mr-2 text-warning" />

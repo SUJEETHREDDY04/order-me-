@@ -328,7 +328,7 @@ export default function Orders() {
                           {activeOrder.orderItems.length} item{activeOrder.orderItems.length !== 1 ? 's' : ''}
                         </p>
                         <p className="text-medium text-sm" data-testid={`text-active-total-${activeOrder.id}`}>
-                          Total: ${parseFloat(activeOrder.total).toFixed(2)}
+                          Total: ₹{parseFloat(activeOrder.total).toFixed(0)}
                         </p>
                       </div>
                     </div>
@@ -385,7 +385,7 @@ export default function Orders() {
                               {getStatusText(order.status)}
                             </Badge>
                             <p className="text-dark font-semibold mt-1" data-testid={`text-order-total-${order.id}`}>
-                              ${parseFloat(order.total).toFixed(2)}
+                              ₹{parseFloat(order.total).toFixed(0)}
                             </p>
                           </div>
                         </div>

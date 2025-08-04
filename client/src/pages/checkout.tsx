@@ -363,20 +363,20 @@ export default function Checkout() {
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between text-medium">
                       <span>Subtotal</span>
-                      <span data-testid="text-checkout-subtotal">${subtotal.toFixed(2)}</span>
+                      <span data-testid="text-checkout-subtotal">₹{subtotal.toFixed(0)}</span>
                     </div>
                     <div className="flex justify-between text-medium">
                       <span>Delivery Fee</span>
-                      <span data-testid="text-checkout-delivery">${deliveryFee.toFixed(2)}</span>
+                      <span data-testid="text-checkout-delivery">₹{deliveryFee.toFixed(0)}</span>
                     </div>
                     <div className="flex justify-between text-medium">
                       <span>Tax</span>
-                      <span data-testid="text-checkout-tax">${tax.toFixed(2)}</span>
+                      <span data-testid="text-checkout-tax">₹{tax.toFixed(0)}</span>
                     </div>
                     <Separator />
                     <div className="flex justify-between font-bold text-lg text-dark">
                       <span>Total</span>
-                      <span data-testid="text-checkout-total">${total.toFixed(2)}</span>
+                      <span data-testid="text-checkout-total">₹{total.toFixed(0)}</span>
                     </div>
                   </div>
                 </div>

@@ -42,7 +42,7 @@ export default function MenuItemComponent({
         )}
         <div className="flex items-center space-x-2">
           <span className="font-bold text-primary text-lg" data-testid={`text-item-price-${item.id}`}>
-            ${parseFloat(item.price).toFixed(2)}
+            ₹{parseFloat(item.price).toFixed(0)}
           </span>
           {item.preparationTime && (
             <span className="text-medium text-sm">
