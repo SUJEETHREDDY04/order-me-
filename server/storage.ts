@@ -87,7 +87,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Restaurant operations
-  async getRestaurants(search?: string, category?: string): Promise<Restaurant[]> {
+  async getRestaurants(search?: string, category?: string, location?: string): Promise<Restaurant[]> {
     let baseQuery = db.select().from(restaurants);
     let conditions = [eq(restaurants.isActive, true)];
 
@@ -101,6 +101,10 @@ export class DatabaseStorage implements IStorage {
       conditions.push(
         sql`${restaurants.cuisine} ILIKE ${`%${category}%`}`
       );
+    }
+
+    if (location) {
+      conditions.push(eq(restaurants.location, location));
     }
 
     return await baseQuery.where(and(...conditions)).orderBy(desc(restaurants.rating));

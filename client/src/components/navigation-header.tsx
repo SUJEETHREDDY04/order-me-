@@ -6,13 +6,19 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, MapPin, Menu, Utensils } from "lucide-react";
+import LocationSelector from "./location-selector";
 import {
   Sheet,
   SheetContent,
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-export default function NavigationHeader() {
+interface NavigationHeaderProps {
+  selectedLocation?: string;
+  onLocationChange?: (location: string) => void;
+}
+
+export default function NavigationHeader({ selectedLocation = "chennai", onLocationChange }: NavigationHeaderProps) {
   const { user, isAuthenticated } = useAuth() as { user: User | undefined, isAuthenticated: boolean };
   const { openCart, getCartItemCount } = useCart();
   const [location] = useLocation();
@@ -55,9 +61,11 @@ export default function NavigationHeader() {
           {/* User Actions */}
           <div className="flex items-center space-x-4">
             {/* Location */}
-            <div className="hidden md:flex items-center text-medium">
-              <MapPin className="w-4 h-4 mr-2" />
-              <span className="text-sm">San Francisco, CA</span>
+            <div className="hidden md:flex">
+              <LocationSelector 
+                selectedLocation={selectedLocation} 
+                onLocationChange={onLocationChange || (() => {})} 
+              />
             </div>
 
             {/* Cart */}

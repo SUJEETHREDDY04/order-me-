@@ -21,6 +21,7 @@ export default function Home() {
   const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | undefined>();
+  const [selectedLocation, setSelectedLocation] = useState("chennai");
   const [sortBy, setSortBy] = useState("recommended");
 
   // Redirect if not authenticated
@@ -43,7 +44,7 @@ export default function Home() {
     isLoading, 
     error 
   } = useQuery<Restaurant[]>({
-    queryKey: ["/api/restaurants", searchQuery, selectedCategory],
+    queryKey: ["/api/restaurants", searchQuery, selectedCategory, selectedLocation],
     enabled: isAuthenticated,
   });
 
@@ -76,7 +77,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <NavigationHeader />
+      <NavigationHeader 
+        selectedLocation={selectedLocation}
+        onLocationChange={setSelectedLocation}
+      />
       
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary to-secondary py-16 text-white">

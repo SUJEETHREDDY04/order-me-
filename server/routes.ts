@@ -53,10 +53,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Restaurant routes
   app.get('/api/restaurants', async (req, res) => {
     try {
-      const { search, category } = req.query;
+      const { search, category, location } = req.query;
       const restaurants = await storage.getRestaurants(
         search as string, 
-        category as string
+        category as string,
+        location as string
       );
       res.json(restaurants);
     } catch (error) {
