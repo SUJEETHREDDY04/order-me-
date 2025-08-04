@@ -1,0 +1,138 @@
+import { Link, useLocation } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
+import { useCart } from "@/contexts/cart-context";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ShoppingCart, MapPin, Menu, Utensils } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+
+export default function NavigationHeader() {
+  const { user, isAuthenticated } = useAuth();
+  const { openCart, getCartItemCount } = useCart();
+  const [location] = useLocation();
+  const cartItemCount = getCartItemCount();
+
+  const navigation = [
+    { name: "Home", href: "/" },
+    { name: "Restaurants", href: "/#restaurants" },
+    { name: "Orders", href: "/orders" },
+    { name: "Help", href: "/#help" },
+  ];
+
+  return (
+    <header className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link href="/">
+            <div className="flex-shrink-0 flex items-center cursor-pointer" data-testid="logo-link">
+              <Utensils className="text-primary text-2xl mr-2" />
+              <span className="font-poppins font-bold text-xl text-dark">Order Me</span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            {navigation.map((item) => (
+              <Link key={item.name} href={item.href}>
+                <a className={`font-medium transition-colors ${
+                  location === item.href
+                    ? "text-dark"
+                    : "text-medium hover:text-primary"
+                }`} data-testid={`nav-${item.name.toLowerCase()}`}>
+                  {item.name}
+                </a>
+              </Link>
+            ))}
+          </nav>
+
+          {/* User Actions */}
+          <div className="flex items-center space-x-4">
+            {/* Location */}
+            <div className="hidden md:flex items-center text-medium">
+              <MapPin className="w-4 h-4 mr-2" />
+              <span className="text-sm">San Francisco, CA</span>
+            </div>
+
+            {/* Cart */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="relative p-2 text-medium hover:text-primary transition-colors"
+              onClick={openCart}
+              data-testid="button-cart"
+            >
+              <ShoppingCart className="w-5 h-5" />
+              {cartItemCount > 0 && (
+                <Badge className="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center p-0" data-testid="text-cart-count">
+                  {cartItemCount}
+                </Badge>
+              )}
+            </Button>
+
+            {/* User Profile */}
+            {isAuthenticated && user ? (
+              <div className="flex items-center space-x-3">
+                <Avatar className="w-8 h-8">
+                  <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || "User"} />
+                  <AvatarFallback>
+                    {user.firstName?.charAt(0) || user.email?.charAt(0) || "U"}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="hidden md:block text-sm font-medium text-dark" data-testid="text-username">
+                  {user.firstName || user.email}
+                </span>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => window.location.href = "/api/logout"}
+                  data-testid="button-logout"
+                >
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <Button
+                onClick={() => window.location.href = "/api/login"}
+                data-testid="button-login"
+              >
+                Login
+              </Button>
+            )}
+
+            {/* Mobile Menu */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="sm" className="md:hidden p-2 text-medium" data-testid="button-mobile-menu">
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent>
+                <div className="flex flex-col space-y-4 mt-6">
+                  {navigation.map((item) => (
+                    <Link key={item.name} href={item.href}>
+                      <a className="block py-2 text-lg font-medium text-dark hover:text-primary transition-colors" data-testid={`mobile-nav-${item.name.toLowerCase()}`}>
+                        {item.name}
+                      </a>
+                    </Link>
+                  ))}
+                  <div className="pt-4 border-t border-gray-200">
+                    <div className="flex items-center text-medium mb-4">
+                      <MapPin className="w-4 h-4 mr-2" />
+                      <span className="text-sm">San Francisco, CA</span>
+                    </div>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

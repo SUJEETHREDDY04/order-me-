@@ -1,0 +1,77 @@
+import { Button } from "@/components/ui/button";
+import { Leaf, Pizza, Sandwich, Coffee, Fish, IceCream } from "lucide-react";
+
+interface Category {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+}
+
+interface CategoryFilterProps {
+  categories?: Category[];
+  selectedCategory?: string;
+  onCategorySelect: (categoryId: string | undefined) => void;
+}
+
+const defaultCategories = [
+  { id: "healthy", name: "Healthy", icon: "leaf", color: "from-green-400 to-green-600" },
+  { id: "pizza", name: "Pizza", icon: "pizza", color: "from-red-400 to-red-600" },
+  { id: "burgers", name: "Burgers", icon: "hamburger", color: "from-yellow-400 to-orange-500" },
+  { id: "desserts", name: "Desserts", icon: "ice-cream", color: "from-purple-400 to-pink-500" },
+  { id: "coffee", name: "Coffee", icon: "coffee", color: "from-amber-400 to-orange-600" },
+  { id: "seafood", name: "Seafood", icon: "fish", color: "from-blue-400 to-indigo-600" },
+];
+
+const getIcon = (iconName: string) => {
+  switch (iconName) {
+    case "leaf": return <Leaf className="text-2xl text-white" />;
+    case "pizza": return <Pizza className="text-2xl text-white" />;
+    case "hamburger": return <Sandwich className="text-2xl text-white" />;
+    case "ice-cream": return <IceCream className="text-2xl text-white" />;
+    case "coffee": return <Coffee className="text-2xl text-white" />;
+    case "fish": return <Fish className="text-2xl text-white" />;
+    default: return <Leaf className="text-2xl text-white" />;
+  }
+};
+
+export default function CategoryFilter({ 
+  categories = defaultCategories, 
+  selectedCategory, 
+  onCategorySelect 
+}: CategoryFilterProps) {
+  return (
+    <section className="py-12 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="font-poppins font-bold text-3xl text-center mb-8 text-dark">
+          Popular Categories
+        </h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          {categories.map((category) => (
+            <div
+              key={category.id}
+              className="text-center group cursor-pointer"
+              onClick={() => onCategorySelect(
+                selectedCategory === category.id ? undefined : category.id
+              )}
+              data-testid={`category-${category.id}`}
+            >
+              <div className={`w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-br ${category.color} flex items-center justify-center group-hover:scale-110 transition-transform ${
+                selectedCategory === category.id ? "ring-4 ring-primary ring-offset-2" : ""
+              }`}>
+                {getIcon(category.icon)}
+              </div>
+              <p className={`font-medium transition-colors ${
+                selectedCategory === category.id 
+                  ? "text-primary" 
+                  : "text-dark group-hover:text-primary"
+              }`}>
+                {category.name}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
