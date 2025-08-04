@@ -60,7 +60,10 @@ export default function Home() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-50">
-        <NavigationHeader />
+        <NavigationHeader 
+        selectedLocation={selectedLocation}
+        onLocationChange={setSelectedLocation}
+      />
         <div className="flex items-center justify-center min-h-[60vh]">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
@@ -83,33 +86,33 @@ export default function Home() {
       />
       
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-secondary py-16 text-white">
+      <section className="bg-gradient-to-br from-primary to-secondary py-8 md:py-16 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="font-poppins font-bold text-4xl md:text-6xl mb-6">
+            <h1 className="font-poppins font-bold text-3xl md:text-4xl lg:text-6xl mb-4 md:mb-6">
               Craving something delicious?
             </h1>
-            <p className="text-xl md:text-2xl mb-8 opacity-90">
+            <p className="text-lg md:text-xl lg:text-2xl mb-6 md:mb-8 opacity-90">
               Get your favorite food delivered in minutes
             </p>
 
             {/* Search Bar */}
             <form onSubmit={handleSearch} className="max-w-2xl mx-auto relative">
-              <div className="flex bg-white rounded-xl shadow-lg overflow-hidden">
+              <div className="flex flex-col sm:flex-row bg-white rounded-xl shadow-lg overflow-hidden">
                 <div className="flex-1 flex items-center px-4">
                   <Search className="text-medium mr-3 w-5 h-5" />
                   <Input 
                     type="text" 
-                    placeholder="Search for restaurants or dishes..." 
+                    placeholder="Search for restaurants..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full py-4 text-dark placeholder-medium border-0 focus:ring-0"
+                    className="w-full py-3 md:py-4 text-dark placeholder-medium border-0 focus:ring-0"
                     data-testid="input-search"
                   />
                 </div>
                 <Button 
                   type="submit"
-                  className="bg-primary hover:bg-orange-600 text-white px-8 py-4 font-semibold rounded-none"
+                  className="bg-primary hover:bg-orange-600 text-white px-6 md:px-8 py-3 md:py-4 font-semibold rounded-none sm:rounded-r-xl"
                   data-testid="button-search"
                 >
                   Search
@@ -129,11 +132,11 @@ export default function Home() {
       {/* Restaurant Listing */}
       <section id="restaurants" className="py-12 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-8">
-            <h2 className="font-poppins font-bold text-3xl text-dark">Restaurants Near You</h2>
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-6 md:mb-8 space-y-4 sm:space-y-0">
+            <h2 className="font-poppins font-bold text-2xl md:text-3xl text-dark">Restaurants Near You</h2>
             <div className="flex items-center space-x-4">
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-48" data-testid="select-sort">
+                <SelectTrigger className="w-44 md:w-48" data-testid="select-sort">
                   <SelectValue placeholder="Sort by" />
                 </SelectTrigger>
                 <SelectContent>
@@ -147,10 +150,10 @@ export default function Home() {
           </div>
 
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[...Array(6)].map((_, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+              {[...Array(8)].map((_, i) => (
                 <div key={i} className="bg-white rounded-xl shadow-md p-4">
-                  <Skeleton className="w-full h-48 rounded-lg mb-4" />
+                  <Skeleton className="w-full h-40 sm:h-44 md:h-48 rounded-lg mb-4" />
                   <Skeleton className="h-6 w-3/4 mb-2" />
                   <Skeleton className="h-4 w-1/2 mb-4" />
                   <div className="flex justify-between">
@@ -179,7 +182,7 @@ export default function Home() {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
               {restaurants.map((restaurant) => (
                 <RestaurantCard 
                   key={restaurant.id}

@@ -18,12 +18,12 @@ export default function RestaurantCard({ restaurant, onClick }: RestaurantCardPr
       <img 
         src={restaurant.imageUrl || "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400"} 
         alt={restaurant.name}
-        className="w-full h-48 object-cover rounded-t-xl group-hover:scale-105 transition-transform"
+        className="w-full h-40 sm:h-44 md:h-48 object-cover rounded-t-xl group-hover:scale-105 transition-transform"
       />
       
-      <CardContent className="p-6">
+      <CardContent className="p-4 md:p-6">
         <div className="flex justify-between items-start mb-2">
-          <h3 className="font-poppins font-semibold text-xl text-dark" data-testid={`text-restaurant-name-${restaurant.id}`}>
+          <h3 className="font-poppins font-semibold text-lg md:text-xl text-dark" data-testid={`text-restaurant-name-${restaurant.id}`}>
             {restaurant.name}
           </h3>
           <Badge className="bg-success text-white px-2 py-1 rounded-lg text-sm font-medium" data-testid={`text-restaurant-rating-${restaurant.id}`}>
@@ -32,11 +32,11 @@ export default function RestaurantCard({ restaurant, onClick }: RestaurantCardPr
           </Badge>
         </div>
         
-        <p className="text-medium mb-4" data-testid={`text-restaurant-cuisine-${restaurant.id}`}>
+        <p className="text-sm md:text-base text-medium mb-3 md:mb-4" data-testid={`text-restaurant-cuisine-${restaurant.id}`}>
           {restaurant.cuisine}
         </p>
         
-        <div className="flex justify-between items-center text-sm">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center text-xs md:text-sm space-y-2 sm:space-y-0">
           <span className="flex items-center text-medium">
             <Clock className="w-4 h-4 mr-1" />
             <span data-testid={`text-delivery-time-${restaurant.id}`}>

@@ -44,7 +44,7 @@ export default function NavigationHeader({ selectedLocation = "chennai", onLocat
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
                 <a className={`font-medium transition-colors ${
@@ -59,9 +59,9 @@ export default function NavigationHeader({ selectedLocation = "chennai", onLocat
           </nav>
 
           {/* User Actions */}
-          <div className="flex items-center space-x-4">
-            {/* Location */}
-            <div className="hidden md:flex">
+          <div className="flex items-center space-x-2 md:space-x-4">
+            {/* Location - Hidden on mobile, show on larger screens */}
+            <div className="hidden lg:flex">
               <LocationSelector 
                 selectedLocation={selectedLocation} 
                 onLocationChange={onLocationChange || (() => {})} 
@@ -131,10 +131,25 @@ export default function NavigationHeader({ selectedLocation = "chennai", onLocat
                     </Link>
                   ))}
                   <div className="pt-4 border-t border-gray-200">
-                    <div className="flex items-center text-medium mb-4">
-                      <MapPin className="w-4 h-4 mr-2" />
-                      <span className="text-sm">San Francisco, CA</span>
+                    <div className="mb-4">
+                      <LocationSelector 
+                        selectedLocation={selectedLocation} 
+                        onLocationChange={onLocationChange || (() => {})} 
+                      />
                     </div>
+                    {user && (
+                      <div className="flex items-center space-x-3 mb-4">
+                        <Avatar className="w-10 h-10">
+                          <AvatarImage src={user.profileImageUrl || undefined} alt={user.firstName || "User"} />
+                          <AvatarFallback>
+                            {user.firstName?.charAt(0) || user.email?.charAt(0) || "U"}
+                          </AvatarFallback>
+                        </Avatar>
+                        <span className="font-medium text-dark">
+                          {user.firstName || user.email}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
               </SheetContent>
