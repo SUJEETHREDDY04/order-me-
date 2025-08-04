@@ -84,9 +84,11 @@ export async function setupAuth(app: Express) {
     verified(null, user);
   };
 
-  for (const domain of process.env
-    .REPLIT_DOMAINS!.split(",")) {
-    const strategy = new Strategy(
+  // Register strategy for both .replit.dev and .repl.co domains
+  const domains = process.env.REPLIT_DOMAINS!.split(",");
+  for (const domain of domains) {
+    // Register for the configured domain
+    const strategy1 = new Strategy(
       {
         name: `replitauth:${domain}`,
         config,
@@ -95,25 +97,44 @@ export async function setupAuth(app: Express) {
       },
       verify,
     );
-    passport.use(strategy);
+    passport.use(strategy1);
+
+    // Also register for .repl.co variant if domain is .replit.dev
+    if (domain.includes('.replit.dev')) {
+      const replCoVariant = domain.replace('.replit.dev', '.repl.co');
+      const strategy2 = new Strategy(
+        {
+          name: `replitauth:${replCoVariant}`,
+          config,
+          scope: "openid email profile offline_access",
+          callbackURL: `https://${domain}/api/callback`, // Still use original domain for callback
+        },
+        verify,
+      );
+      passport.use(strategy2);
+    }
   }
 
   passport.serializeUser((user: Express.User, cb) => cb(null, user));
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
-    // Get the configured domain from REPLIT_DOMAINS
-    const configuredDomain = process.env.REPLIT_DOMAINS!.split(",")[0];
-    passport.authenticate(`replitauth:${configuredDomain}`, {
+    // Try to match the request hostname with registered strategies
+    const hostname = req.hostname;
+    const strategyName = `replitauth:${hostname}`;
+    
+    passport.authenticate(strategyName, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],
     })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
-    // Get the configured domain from REPLIT_DOMAINS
-    const configuredDomain = process.env.REPLIT_DOMAINS!.split(",")[0];
-    passport.authenticate(`replitauth:${configuredDomain}`, {
+    // Try to match the request hostname with registered strategies
+    const hostname = req.hostname;
+    const strategyName = `replitauth:${hostname}`;
+    
+    passport.authenticate(strategyName, {
       successReturnToOrRedirect: "/",
       failureRedirect: "/api/login",
     })(req, res, next);
