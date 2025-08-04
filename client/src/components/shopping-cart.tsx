@@ -18,9 +18,9 @@ export default function ShoppingCart() {
   const [, setLocation] = useLocation();
 
   const subtotal = getCartSubtotal();
-  const deliveryFee = 2.99;
-  const tax = subtotal * 0.08875;
-  const total = getCartTotal();
+  const deliveryFee = 49; // ₹49 delivery fee in INR
+  const tax = subtotal * 0.05; // 5% GST in India
+  const total = subtotal + deliveryFee + tax;
 
   const handleCheckout = () => {
     closeCart();
@@ -80,7 +80,7 @@ export default function ShoppingCart() {
                         {item.menuItem.name}
                       </h4>
                       <p className="font-bold text-primary" data-testid={`text-cart-item-price-${item.menuItem.id}`}>
-                        ${parseFloat(item.menuItem.price).toFixed(2)}
+                        ₹{parseFloat(item.menuItem.price).toFixed(0)}
                       </p>
                       {item.specialInstructions && (
                         <p className="text-medium text-sm mt-1">
@@ -143,7 +143,7 @@ export default function ShoppingCart() {
                   <Separator />
                   <div className="flex justify-between font-bold text-lg text-dark">
                     <span>Total</span>
-                    <span data-testid="text-total">₹{total.toFixed(0)}</span>
+                    <span data-testid="text-total">₹{Math.round(total)}</span>
                   </div>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function ShoppingCart() {
                   onClick={handleCheckout}
                   data-testid="button-checkout"
                 >
-                  Proceed to Checkout
+                  Checkout - ₹{Math.round(total)}
                 </Button>
               </div>
             </>

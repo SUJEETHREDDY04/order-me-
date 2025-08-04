@@ -77,9 +77,9 @@ export default function Checkout() {
   }, [user]);
 
   const subtotal = getCartSubtotal();
-  const deliveryFee = 2.99;
-  const tax = subtotal * 0.08875;
-  const total = getCartTotal();
+  const deliveryFee = 49; // ₹49 delivery fee in INR
+  const tax = subtotal * 0.05; // 5% GST in India
+  const total = subtotal + deliveryFee + tax;
 
   const placeOrderMutation = useMutation({
     mutationFn: async (orderData: any) => {
@@ -317,7 +317,7 @@ export default function Checkout() {
                   >
                     {placeOrderMutation.isPending 
                       ? "Placing Order..." 
-                      : `Place Order - $${total.toFixed(2)}`
+                      : `Place Order - ₹${total.toFixed(0)}`
                     }
                   </Button>
                 </form>
@@ -351,7 +351,7 @@ export default function Checkout() {
                           {item.quantity}x {item.menuItem.name}
                         </span>
                         <span data-testid={`text-order-item-price-${item.menuItem.id}`}>
-                          ${(parseFloat(item.menuItem.price) * item.quantity).toFixed(2)}
+                          ₹{(parseFloat(item.menuItem.price) * item.quantity).toFixed(0)}
                         </span>
                       </div>
                     ))}
