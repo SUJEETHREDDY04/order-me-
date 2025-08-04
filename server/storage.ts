@@ -69,7 +69,7 @@ export class DatabaseStorage implements IStorage {
         target: users.id,
         set: {
           ...userData,
-          updatedAt: new Date(),
+          updatedAt: sql`NOW()`,
         },
       })
       .returning();
