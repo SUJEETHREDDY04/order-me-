@@ -59,30 +59,38 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-secondary py-16 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="font-poppins font-bold text-4xl md:text-6xl mb-6">
-              Craving something delicious?
-            </h1>
-            <p className="text-xl md:text-2xl mb-8 opacity-90">
-              Get your favorite food delivered in minutes
+      <section className="bg-primary-gradient py-20 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-black/10"></div>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-10 right-10 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-float" style={{animationDelay: '3s'}}></div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center animate-fade-in">
+            <div className="mb-6">
+              <h1 className="font-poppins font-bold text-5xl md:text-7xl mb-4 leading-tight">
+                Craving something{' '}
+                <span className="text-yellow-300 animate-pulse">delicious?</span>
+              </h1>
+              <div className="w-24 h-1 bg-yellow-300 mx-auto rounded-full"></div>
+            </div>
+            <p className="text-xl md:text-2xl mb-12 opacity-95 max-w-2xl mx-auto leading-relaxed">
+              Get your favorite food delivered fresh & fast from Chennai's best restaurants
             </p>
 
             {/* Search Bar */}
-            <div className="max-w-2xl mx-auto relative">
-              <div className="flex bg-white rounded-xl shadow-lg overflow-hidden">
-                <div className="flex-1 flex items-center px-4">
-                  <Search className="text-medium mr-3 w-5 h-5" />
+            <div className="max-w-3xl mx-auto relative animate-slide-up">
+              <div className="flex bg-white/95 backdrop-blur-sm rounded-2xl shadow-large overflow-hidden border border-white/20">
+                <div className="flex-1 flex items-center px-6">
+                  <Search className="text-medium mr-4 w-6 h-6" />
                   <Input 
                     type="text" 
-                    placeholder="Search for restaurants or dishes..." 
-                    className="w-full py-4 text-dark placeholder-medium border-0 focus:ring-0"
+                    placeholder="Search for restaurants, cuisines, or dishes..." 
+                    className="w-full py-6 text-dark placeholder-medium border-0 focus:ring-0 text-lg bg-transparent"
                     data-testid="input-search"
                   />
                 </div>
                 <Button 
-                  className="bg-primary hover:bg-orange-600 text-white px-8 py-4 font-semibold rounded-none"
+                  className="bg-primary hover:bg-orange-600 text-white px-10 py-6 font-semibold rounded-none text-lg button-shine transition-all duration-300"
                   data-testid="button-search"
                 >
                   Search
@@ -91,30 +99,38 @@ export default function Landing() {
             </div>
 
             {/* Quick Filters */}
-            <div className="flex justify-center items-center space-x-6 mt-8">
+            <div className="flex flex-wrap justify-center items-center gap-4 mt-12 animate-slide-up" style={{animationDelay: '0.2s'}}>
               <Button 
                 variant="secondary" 
-                className="bg-white/20 hover:bg-white/30 text-white"
+                className="glass-effect hover:bg-white/30 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105"
                 data-testid="button-filter-pizza"
               >
-                <Pizza className="w-4 h-4 mr-2" />
-                Pizza
+                <Pizza className="w-5 h-5 mr-2" />
+                South Indian
               </Button>
               <Button 
                 variant="secondary" 
-                className="bg-white/20 hover:bg-white/30 text-white"
+                className="glass-effect hover:bg-white/30 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105"
                 data-testid="button-filter-burgers"
               >
-                <span className="mr-2">🍔</span>
-                Burgers
+                <span className="mr-2 text-lg">🍛</span>
+                Biryani
               </Button>
               <Button 
                 variant="secondary" 
-                className="bg-white/20 hover:bg-white/30 text-white"
+                className="glass-effect hover:bg-white/30 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105"
                 data-testid="button-filter-desserts"
               >
-                <IceCream className="w-4 h-4 mr-2" />
-                Desserts
+                <Coffee className="w-5 h-5 mr-2" />
+                Beverages
+              </Button>
+              <Button 
+                variant="secondary" 
+                className="glass-effect hover:bg-white/30 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105"
+                data-testid="button-filter-chinese"
+              >
+                <span className="mr-2 text-lg">🥢</span>
+                Chinese
               </Button>
             </div>
           </div>
@@ -133,41 +149,49 @@ export default function Landing() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredRestaurants.map((restaurant) => (
-              <Card key={restaurant.id} className="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow">
-                <img 
-                  src={restaurant.imageUrl} 
-                  alt={restaurant.name}
-                  className="w-full h-48 object-cover rounded-t-xl"
-                />
-                
-                <CardContent className="p-6">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-poppins font-semibold text-xl text-dark">
-                      {restaurant.name}
-                    </h3>
-                    <div className="flex items-center bg-success text-white px-2 py-1 rounded-lg text-sm font-medium">
-                      <Star className="w-3 h-3 mr-1" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredRestaurants.map((restaurant, index) => (
+              <Card 
+                key={restaurant.id} 
+                className="bg-white rounded-2xl shadow-soft hover-lift overflow-hidden border-0 animate-fade-in"
+                style={{animationDelay: `${index * 0.1}s`}}
+              >
+                <div className="relative overflow-hidden group">
+                  <img 
+                    src={restaurant.imageUrl} 
+                    alt={restaurant.name}
+                    className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="absolute top-4 right-4">
+                    <div className="flex items-center bg-success text-white px-3 py-1.5 rounded-full text-sm font-semibold shadow-medium">
+                      <Star className="w-4 h-4 mr-1 fill-current" />
                       {restaurant.rating}
                     </div>
                   </div>
+                </div>
+                
+                <CardContent className="p-6">
+                  <div className="mb-3">
+                    <h3 className="font-poppins font-bold text-xl text-dark mb-1">
+                      {restaurant.name}
+                    </h3>
+                    <p className="text-medium font-medium">{restaurant.cuisine}</p>
+                  </div>
                   
-                  <p className="text-medium mb-4">{restaurant.cuisine}</p>
-                  
-                  <div className="flex justify-between items-center text-sm">
-                    <span className="flex items-center text-medium">
-                      <Clock className="w-4 h-4 mr-1" />
+                  <div className="flex justify-between items-center text-sm mb-4">
+                    <span className="flex items-center text-medium font-medium">
+                      <Clock className="w-4 h-4 mr-2 text-primary" />
                       {restaurant.deliveryTime}
                     </span>
-                    <span className="flex items-center text-medium">
-                      <DollarSign className="w-4 h-4 mr-1" />
+                    <span className="flex items-center text-medium font-medium">
+                      <span className="mr-2 text-primary">₹</span>
                       {restaurant.deliveryFee} delivery
                     </span>
                   </div>
                   
-                  <div className="mt-4 pt-4 border-t border-gray-100">
-                    <span className="inline-block bg-accent/20 text-accent px-3 py-1 rounded-full text-sm font-medium">
+                  <div className="pt-4 border-t border-gray-100">
+                    <span className="inline-block bg-gradient-to-r from-orange-100 to-yellow-100 text-primary px-4 py-2 rounded-full text-sm font-semibold">
                       {restaurant.offer}
                     </span>
                   </div>
@@ -176,14 +200,17 @@ export default function Landing() {
             ))}
           </div>
 
-          <div className="text-center mt-8">
+          <div className="text-center mt-12">
             <Button 
               onClick={handleLogin}
-              className="bg-primary hover:bg-orange-600 text-white px-8 py-3 rounded-lg font-semibold"
+              className="bg-primary hover:bg-orange-600 text-white px-10 py-4 rounded-2xl font-bold text-lg button-shine shadow-large hover:shadow-xl transition-all duration-300 hover:scale-105"
               data-testid="button-get-started"
             >
-              Get Started - Sign In
+              🚀 Get Started - Sign In
             </Button>
+            <p className="text-medium mt-4 text-sm">
+              Join thousands of food lovers in Chennai
+            </p>
           </div>
         </div>
       </section>

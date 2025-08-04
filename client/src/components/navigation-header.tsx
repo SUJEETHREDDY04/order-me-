@@ -32,24 +32,24 @@ export default function NavigationHeader({ selectedLocation = "chennai", onLocat
   ];
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
+    <header className="bg-white/95 backdrop-blur-sm shadow-soft border-b border-gray-100/50 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-16 md:h-18">
           {/* Logo */}
           <Link href="/">
-            <div className="flex-shrink-0 flex items-center cursor-pointer" data-testid="logo-link">
-              <Utensils className="text-primary text-2xl mr-2" />
-              <span className="font-poppins font-bold text-xl text-dark">Order Me</span>
+            <div className="flex-shrink-0 flex items-center cursor-pointer group" data-testid="logo-link">
+              <Utensils className="text-primary text-2xl mr-2 group-hover:text-orange-600 transition-colors" />
+              <span className="font-poppins font-bold text-xl md:text-2xl gradient-text">Order Me</span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-8">
             {navigation.map((item) => (
               <Link key={item.name} href={item.href}>
-                <a className={`font-medium transition-colors ${
+                <a className={`font-semibold text-base transition-all duration-300 hover:scale-105 ${
                   location === item.href
-                    ? "text-dark"
+                    ? "text-primary border-b-2 border-primary pb-1"
                     : "text-medium hover:text-primary"
                 }`} data-testid={`nav-${item.name.toLowerCase()}`}>
                   {item.name}
@@ -72,7 +72,7 @@ export default function NavigationHeader({ selectedLocation = "chennai", onLocat
             <Button
               variant="ghost"
               size="sm"
-              className="relative p-2 text-medium hover:text-primary transition-colors"
+              className="relative p-2 text-medium hover:text-primary transition-all duration-300 hover:scale-105 hover:bg-primary/10 rounded-xl"
               onClick={openCart}
               data-testid="button-cart"
             >
