@@ -16,6 +16,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
+  // Test route to check authentication setup
+  app.get('/api/test', (req, res) => {
+    res.json({ 
+      message: 'Server is working',
+      hostname: req.hostname,
+      authenticated: req.isAuthenticated ? req.isAuthenticated() : false,
+      user: req.user || null
+    });
+  });
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
