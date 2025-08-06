@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { ArrowLeft, CreditCard } from "lucide-react";
+import { ArrowLeft, CreditCard, MapPin, Loader2 } from "lucide-react";
 import { z } from "zod";
 
 const checkoutSchema = z.object({
@@ -43,6 +43,7 @@ export default function Checkout() {
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof CheckoutForm, string>>>({});
+  const [isDetectingLocation, setIsDetectingLocation] = useState(false);
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -118,6 +119,87 @@ export default function Checkout() {
     // Clear error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const detectLocation = async () => {
+    if (!navigator.geolocation) {
+      toast({
+        title: "Location not supported",
+        description: "Your browser doesn't support location detection.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsDetectingLocation(true);
+
+    try {
+      const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 60000,
+        });
+      });
+
+      const { latitude, longitude } = position.coords;
+
+      // Use reverse geocoding to get address
+      try {
+        const response = await fetch(
+          `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+        );
+        
+        if (response.ok) {
+          const data = await response.json();
+          const address = `${data.locality || ''}, ${data.principalSubdivision || ''}, ${data.countryName || ''}`.replace(/^,\s*|,\s*$/, '');
+          
+          if (address) {
+            handleInputChange("deliveryAddress", address);
+            toast({
+              title: "Location detected",
+              description: "Your current location has been added to the delivery address.",
+            });
+          } else {
+            throw new Error("Could not determine address");
+          }
+        } else {
+          throw new Error("Geocoding service unavailable");
+        }
+      } catch (geocodingError) {
+        // Fallback: use coordinates if geocoding fails
+        const coordinateAddress = `Lat: ${latitude.toFixed(6)}, Lng: ${longitude.toFixed(6)}`;
+        handleInputChange("deliveryAddress", coordinateAddress);
+        toast({
+          title: "Location detected",
+          description: "Location coordinates added. Please verify and add more details.",
+        });
+      }
+    } catch (error) {
+      let errorMessage = "Unable to detect location.";
+      
+      if (error instanceof GeolocationPositionError) {
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            errorMessage = "Location access denied. Please enable location permissions.";
+            break;
+          case error.POSITION_UNAVAILABLE:
+            errorMessage = "Location information unavailable.";
+            break;
+          case error.TIMEOUT:
+            errorMessage = "Location request timed out.";
+            break;
+        }
+      }
+
+      toast({
+        title: "Location detection failed",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    } finally {
+      setIsDetectingLocation(false);
     }
   };
 
@@ -253,18 +335,44 @@ export default function Checkout() {
                   </div>
 
                   <div>
-                    <Label htmlFor="deliveryAddress">Delivery Address *</Label>
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="deliveryAddress">Delivery Address *</Label>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={detectLocation}
+                        disabled={isDetectingLocation}
+                        className="text-primary hover:text-primary-dark"
+                        data-testid="button-detect-location"
+                      >
+                        {isDetectingLocation ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Detecting...
+                          </>
+                        ) : (
+                          <>
+                            <MapPin className="w-4 h-4 mr-2" />
+                            Detect Location
+                          </>
+                        )}
+                      </Button>
+                    </div>
                     <Textarea
                       id="deliveryAddress"
                       placeholder="123 Main St, Apt 4B, San Francisco, CA 94102"
                       value={formData.deliveryAddress}
                       onChange={(e) => handleInputChange("deliveryAddress", e.target.value)}
-                      className={errors.deliveryAddress ? "border-error" : ""}
+                      className={`mt-2 ${errors.deliveryAddress ? "border-error" : ""}`}
                       data-testid="input-address"
                     />
                     {errors.deliveryAddress && (
                       <p className="text-error text-sm mt-1">{errors.deliveryAddress}</p>
                     )}
+                    <p className="text-sm text-gray-600 mt-1">
+                      Click "Detect Location" to automatically fill with your current location
+                    </p>
                   </div>
 
                   <div>
